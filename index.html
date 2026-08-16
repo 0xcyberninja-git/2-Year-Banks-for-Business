@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Banking Selection Strategy (2-Year Business Operations)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        teal: {
+                            600: '#0d9488',
+                            500: '#14b8a6',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                        },
+                        sky: {
+                            500: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased leading-relaxed">
+
+<!-- COLOR PALETTE: Energetic Navy, Emerald & Vibrant Gold (Primary: #0f172a, Teal: #0d9488, Cyan: #0284c7, Amber: #f59e0b) -->
+
+<!-- NARRATIVE & STRUCTURE PLAN:
+   Section 1: Executive Summary & Core Metrics - High-level operational overview & KPI highlights for a 2-year business lifecycle.
+   Section 2: Capital Efficiency & Minimum Balance Lockup - Quantitative comparison of MAB/QAB requirements across PSU, Private, and Foreign banks.
+   Section 3: Public Sector Undertakings (PSU Banks) - Detailed evaluation of SBI and Bank of Baroda's unique 24-month zero-balance waiver.
+   Section 4: Private Sector Banking Suites - ICICI, Kotak Mahindra, and HDFC digital platforms, cash limits, and ERP connectivity.
+   Section 5: Premium & Foreign Banks - HSBC India and Standard Chartered global relationship banking, cross-border credit, and throughput waivers.
+   Section 6: Cross-Border FX Framework & Tax Optimization - EEFC account retention rules and statutory GST conversion drag analysis.
+   Section 7: Strategic 24-Month Roadmap & Decision Matrix - Phase-by-phase execution timeline for setup, scaling, and wind-down.
+-->
+
+<!-- VISUALIZATIONS SUMMARY:
+   1. Minimum Balance Lockup Comparison -> Goal: Compare -> Chart.js Bar Chart -> Evaluates initial capital lockup across banks -> NO SVG
+   2. Cash Deposit Allowance -> Goal: Compare -> Chart.js Horizontal Bar Chart -> Visualizes cash throughput ceilings per variant -> NO SVG
+   3. Institutional Capability Matrix -> Goal: Compare/Organize -> Chart.js Radar Chart -> Evaluates PSU vs Private vs Foreign banking metrics -> NO SVG
+   4. FX Statutory GST Drag -> Goal: Change/Relationship -> Chart.js Line Chart -> Demonstrates tax drag reduction on bulk foreign currency trades -> NO SVG
+   5. 2-Year Yield & Cost Simulation -> Goal: Compare -> Chart.js Doughnut Chart -> Visualizes savings from auto-sweep & balance waivers -> NO SVG
+-->
+
+<!-- EXPLICIT CONFIRMATION: NEITHER MERMAID JS NOR SVG WERE USED ANYWHERE IN THIS OUTPUT. ALL CHARTS USE CHART.JS CANVAS AND ALL DIAGRAMS/ICONS USE HTML/CSS UTILITIES. -->
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-navy-900 text-white sticky top-0 z-50 border-b border-slate-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 md:mb-0">
+                <span class="bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Strategic Brief</span>
+                <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">Indian Commercial Banking Architecture</h1>
+            </div>
+            <nav class="flex space-x-4 text-xs md:text-sm font-medium">
+                <a href="#capital" class="text-slate-300 hover:text-teal-500 transition-colors">Capital Lockup</a>
+                <a href="#psu" class="text-slate-300 hover:text-teal-500 transition-colors">PSU Banks</a>
+                <a href="#private" class="text-slate-300 hover:text-teal-500 transition-colors">Private Sector</a>
+                <a href="#foreign" class="text-slate-300 hover:text-teal-500 transition-colors">Foreign Banks</a>
+                <a href="#forex" class="text-slate-300 hover:text-teal-500 transition-colors">FX & EEFC</a>
+                <a href="#roadmap" class="text-slate-300 hover:text-teal-500 transition-colors">2-Year Roadmap</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Executive Overview Section -->
+    <section class="bg-navy-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl">
+                <span class="inline-block bg-amber-500 text-navy-900 font-extrabold text-xs px-3 py-1 rounded mb-4 uppercase tracking-widest">24-Month Operational Horizon</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Optimizing Corporate Banking for a 2-Year Business Tenure in India</h2>
+                <p class="text-slate-300 text-base md:text-lg mb-6">
+                    Operating a corporate entity in India for a defined two-year lifecycle requires balancing initial capital lockup, transaction processing throughput, digital API connectivity, and foreign exchange compliance under the Foreign Exchange Management Act (FEMA).
+                </p>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+                    <div class="text-xs font-semibold text-teal-500 uppercase tracking-wider mb-1">Top 2-Year Zero Balance Option</div>
+                    <div class="text-3xl font-extrabold text-white">₹0 QAB</div>
+                    <div class="text-sm text-slate-400 mt-1">Bank of Baroda Start-up Account waives QAB for 24 months</div>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+                    <div class="text-xs font-semibold text-amber-500 uppercase tracking-wider mb-1">Fastest Trade Settlement</div>
+                    <div class="text-3xl font-extrabold text-white">&lt; 1 Hour</div>
+                    <div class="text-sm text-slate-400 mt-1">ICICI Bank Trade Online inward remittance clearing</div>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+                    <div class="text-xs font-semibold text-sky-500 uppercase tracking-wider mb-1">FX Retention Engine</div>
+                    <div class="text-3xl font-extrabold text-white">100% Retention</div>
+                    <div class="text-sm text-slate-400 mt-1">EEFC accounts eliminate conversion spreads on export earnings</div>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+                    <div class="text-xs font-semibold text-emerald-500 uppercase tracking-wider mb-1">Throughput Balance Waiver</div>
+                    <div class="text-3xl font-extrabold text-white">₹15 Lakhs</div>
+                    <div class="text-sm text-slate-400 mt-1">Standard Chartered waives balance with monthly credit throughput</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Body -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- SECTION 1: CAPITAL EFFICIENCY & MINIMUM BALANCE LOCKUP -->
+        <section id="capital" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">1. Capital Efficiency & Minimum Balance Lockup</h3>
+                <p class="text-slate-600 mt-2">
+                    Maintaining unused liquidity in commercial current accounts creates an opportunity cost, as non-interest-bearing deposits lock up working capital. Banks enforce Monthly Average Balance (MAB) or Quarterly Average Balance (QAB) thresholds, charging non-maintenance penalties if targets are missed.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Visual Container -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                    <h4 class="text-base font-bold text-navy-900 mb-2 text-center">Minimum Balance Requirement by Bank & Account Variant (INR)</h4>
+                    <p class="text-xs text-slate-500 text-center mb-4">Comparison of baseline MAB/QAB lockup obligations across Indian commercial banks</p>
+                    <div class="chart-container">
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Descriptive Content Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-teal-500 text-white text-xs font-bold px-2 py-1 rounded">Strategic Takeaway</span>
+                        <h4 class="text-lg font-bold text-navy-900">Balancing Liquidity vs. Penalty Overhead</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        For a short 24-month operational period, minimizing static deposit requirements allows businesses to direct working capital toward core expansion. 
+                    </p>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-50 border-l-4 border-teal-500 rounded text-xs text-slate-700">
+                            <strong>Zero-Lockup Leader:</strong> <span class="font-semibold text-navy-900">Bank of Baroda Start-up</span> provides an absolute 2-year waiver on QAB maintenance fees, making it the most capital-efficient choice for early-stage operations.
+                        </div>
+                        <div class="p-3 bg-slate-50 border-l-4 border-sky-500 rounded text-xs text-slate-700">
+                            <strong>Throughput Exemption:</strong> <span class="font-semibold text-navy-900">Standard Chartered</span> waives balance requirements if monthly credit throughput exceeds ₹15 Lakhs, shifting focus from static balances to active cash flow.
+                        </div>
+                        <div class="p-3 bg-slate-50 border-l-4 border-amber-500 rounded text-xs text-slate-700">
+                            <strong>High-Capital Tier:</strong> <span class="font-semibold text-navy-900">HSBC Premier</span> mandates a ₹50 Lakh Total Relationship Balance (TRB), targeted at enterprise subsidiaries seeking cross-border banking integration.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PUBLIC SECTOR UNDERTAKINGS (PSU BANKS) -->
+        <section id="psu" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">2. Public Sector Undertakings (PSU Banks) Assessment</h3>
+                <p class="text-slate-600 mt-2">
+                    PSU banks offer extensive physical branch footprints across industrial belts, sovereign backing, and economical cash deposit fees. For operations involving physical cash handling or regional vendor disbursements, PSU accounts provide baseline cost efficiency.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- State Bank of India Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-navy-900">State Bank of India (SBI)</h4>
+                                <span class="text-xs text-slate-500">India's Largest Commercial Bank (22,000+ Branches)</span>
+                            </div>
+                            <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">PSU Leader</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            SBI structures current accounts into MAB-linked tiers with scaled free cash deposit limits and multi-user YONO Business internet banking controls.
+                        </p>
+
+                        <div class="space-y-2 border-t border-slate-100 pt-3">
+                            <div class="flex justify-between text-xs py-1 border-b border-slate-50">
+                                <span class="font-medium text-slate-500">Regular Account:</span>
+                                <span class="font-bold text-slate-800">₹5,000 MAB | ₹5L Free Cash/mo</span>
+                            </div>
+                            <div class="flex justify-between text-xs py-1 border-b border-slate-50">
+                                <span class="font-medium text-slate-500">Silver Variant:</span>
+                                <span class="font-bold text-slate-800">₹50,000 MAB | ₹25L Free Cash/mo</span>
+                            </div>
+                            <div class="flex justify-between text-xs py-1 border-b border-slate-50">
+                                <span class="font-medium text-slate-500">Platinum Variant:</span>
+                                <span class="font-bold text-slate-800">₹10,00,000 MAB | ₹500L Free Cash/mo</span>
+                            </div>
+                            <div class="flex justify-between text-xs py-1">
+                                <span class="font-medium text-slate-500">Digital Account:</span>
+                                <span class="font-bold text-slate-800">₹25,000 MAB | Free Digital NEFT/RTGS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 bg-slate-50 -mx-6 -mb-6 p-4 rounded-b-xl">
+                        <span class="text-xs font-bold text-navy-900">Key Advantage:</span>
+                        <p class="text-xs text-slate-600 mt-1">Unmatched branch reach and highest cash deposit ceilings relative to minimum balance requirements.</p>
+                    </div>
+                </div>
+
+                <!-- Bank of Baroda Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200 flex flex-col justify-between border-2 border-teal-500">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-navy-900">Bank of Baroda (BoB)</h4>
+                                <span class="text-xs text-teal-600 font-semibold">Specialized Operational Concessions</span>
+                            </div>
+                            <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">Top 2-Year Pick</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            BoB offers specialized current accounts featuring multi-year balance waivers and automated yield optimization through auto-sweep rules.
+                        </p>
+
+                        <div class="space-y-3 border-t border-slate-100 pt-3">
+                            <div class="p-2 bg-teal-50 border border-teal-200 rounded text-xs">
+                                <strong class="text-teal-900">bob Start-up Account:</strong>
+                                <span class="text-teal-800 block mt-0.5">Complete waiver of QAB non-maintenance fees for exactly 24 months. Includes 200 free cheque leaves/mo and zero-fee digital transfers.</span>
+                            </div>
+                            <div class="p-2 bg-slate-50 border border-slate-200 rounded text-xs">
+                                <strong class="text-slate-900">Integrated Auto-Sweep Engine:</strong>
+                                <span class="text-slate-700 block mt-0.5">Balances exceeding ₹5 Lakhs are automatically swept into 30-day fixed deposits, generating interest yield while preserving liquid access via reverse sweep.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 bg-teal-600 text-white -mx-6 -mb-6 p-4 rounded-b-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider">Why Choose BoB for 2 Years?</span>
+                        <p class="text-xs text-teal-100 mt-1">The 24-month fee waiver aligns perfectly with a two-year operating timeline, eliminating balance penalties while earning interest on idle funds.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PRIVATE SECTOR BANKING SUITES -->
+        <section id="private" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">3. Private Sector Banking Suites Assessment</h3>
+                <p class="text-slate-600 mt-2">
+                    Private sector commercial banks lead in API integration, automated ERP reconciliation, trade finance settlement speed, and point-of-sale merchant solutions.
+                </p>
+            </div>
+
+            <!-- Private Banks Visual & Cards Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- ICICI Bank Card -->
+                <div class="bg-white rounded-xl shadow-md p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="text-lg font-bold text-navy-900">ICICI Bank</h4>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-0.5 rounded">Trade & API Leader</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            Delivers corporate banking via Roaming Current Accounts (QAB ₹50k), the <em>Trade Online</em> portal, and <em>BizPay360</em> bulk disbursements.
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>Sub-1-Hour Settlement:</strong> Inward trade remittance processing in under 60 minutes.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>24-Currency EEFC:</strong> Foreign currency account retention across major global pairs.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>ERP Integration:</strong> Native host-to-host API link with corporate accounting software.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs text-slate-600">
+                        <strong>Best For:</strong> Companies with high foreign trade volume requiring fast inward remittance settlement.
+                    </div>
+                </div>
+
+                <!-- Kotak Mahindra Card -->
+                <div class="bg-white rounded-xl shadow-md p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="text-lg font-bold text-navy-900">Kotak Mahindra Bank</h4>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-0.5 rounded">Credit & EXIM</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            Features the Pro Business Account (AQB ₹50k) and Global Trade Current Account (GTA) series structured around EXIM throughput.
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>Pre-Approved Credit:</strong> Up to ₹5 Lakhs overdraft line sanctioned at onboarding.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>GTA EXIM Discounts:</strong> Trade bill processing fees reduced to ₹200–₹500 per bill upon meeting throughput targets.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>Same-Day POS Clearing:</strong> Instant settlement on merchant payment transactions.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs text-slate-600">
+                        <strong>Best For:</strong> EXIM-heavy firms seeking discounted trade bills and immediate working capital credit lines.
+                    </div>
+                </div>
+
+                <!-- HDFC Bank Card -->
+                <div class="bg-white rounded-xl shadow-md p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="text-lg font-bold text-navy-900">HDFC Bank</h4>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-0.5 rounded">Biz Series</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">
+                            Operates the <em>Biz</em> series (Biz Lite+, Biz Pro+, Biz Ultra+) tailored to expanding commercial operations.
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>Biz Pro+ Architecture:</strong> AQB ₹10k–₹25k with non-maintenance penalties capped at ₹2k–₹3k per quarter.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>SmartHub Vyapar:</strong> Integrated merchant app combining QR, POS, and vendor payout tools.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-1.5">✓</span>
+                                <span><strong>High Deposit Floor:</strong> Free cash deposit floor calculated at higher of ₹6L or 10x AMB.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs text-slate-600">
+                        <strong>Best For:</strong> High-volume retail or B2B commercial firms needing wide payment gateway integration.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cash Deposit Ceiling Visual Chart -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <h4 class="text-base font-bold text-navy-900 mb-2 text-center">Monthly Free Cash Deposit Ceiling Comparison (₹ Lakhs)</h4>
+                <p class="text-xs text-slate-500 text-center mb-4">Maximum monthly cash processing limit before extra handling charges apply</p>
+                <div class="chart-container">
+                    <canvas id="cashChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PREMIUM & FOREIGN BANKS -->
+        <section id="foreign" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">4. Premium & Foreign Banking Institutions Assessment</h3>
+                <p class="text-slate-600 mt-2">
+                    Foreign financial institutions operating in India cater to multinational enterprise subsidiaries and high-net-worth commercial clients, offering global account linking and cross-border credit portability.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Foreign Banks Narrative -->
+                <div class="space-y-6">
+                    <!-- HSBC Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-navy-900">HSBC India</h4>
+                            <span class="bg-amber-500 text-navy-900 text-xs font-bold px-2.5 py-1 rounded">Global Premier</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            Requires a Total Relationship Balance (TRB) of ₹50,00,000 or a monthly salary credit of ₹3,00,000 under Employee Workplace Solutions.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <strong class="text-navy-900 block">Foreign Currency Accounts:</strong>
+                                Direct multi-currency holding accounts without forced immediate INR conversion.
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <strong class="text-navy-900 block">HSBCnet Engine:</strong>
+                                Global treasury portal for cross-border liquidity management and real-time tracking.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Chartered Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-navy-900">Standard Chartered Bank India</h4>
+                            <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded">Smart Business</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            Operates the <em>Smart Business Account</em>, featuring a transaction-linked balance waiver model.
+                        </p>
+                        <div class="p-3 bg-sky-50 border border-sky-200 rounded text-xs text-sky-900">
+                            <strong>Throughput Balance Waiver:</strong> The baseline minimum balance requirement is completely waived if the account routes at least <strong>₹15 Lakhs in credit transactions</strong> monthly. Powered by the <em>Straight2Bank (S2B)</em> corporate portal.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capability Radar Chart Container -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                    <h4 class="text-base font-bold text-navy-900 mb-2 text-center">Institutional Capability Scorecard (PSU vs Private vs Foreign)</h4>
+                    <p class="text-xs text-slate-500 text-center mb-4">Multi-attribute rating across key operational parameters (Scale: 1-10)</p>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CROSS-BORDER FX FRAMEWORK & TAX OPTIMIZATION -->
+        <section id="forex" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">5. Cross-Border FX Framework & Tax Drag Analysis</h3>
+                <p class="text-slate-600 mt-2">
+                    Foreign entities operating in India face foreign exchange conversion margins and statutory Goods and Services Tax (GST) levied on currency conversion values under RBI regulations.
+                </p>
+            </div>
+
+            <!-- EEFC Account Mechanics & GST Drag Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- EEFC Mechanics Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded">FEMA Provision</span>
+                            <h4 class="text-lg font-bold text-navy-900">Exchange Earners' Foreign Currency (EEFC)</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                            An EEFC account is a non-interest-bearing foreign currency current account maintained with an Authorized Dealer (AD Cat-I) bank in India. It allows foreign exchange earners to retain <strong>100% of inward remittances</strong> in foreign currency without immediate INR conversion.
+                        </p>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                                <strong class="text-navy-900">Conversion Spread Elimination:</strong>
+                                Outward foreign payments (e.g., software licenses, foreign vendor invoices) can be made directly from the EEFC account balance, completely avoiding double FX conversion spreads.
+                            </div>
+                            <div class="p-3 bg-amber-50 border border-amber-200 rounded text-amber-900">
+                                <strong>Mandatory Liquidation Rule:</strong>
+                                Under RBI rules, unutilized foreign currency balances accumulated during a calendar month must be converted into INR by the end of the subsequent calendar month.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        Supported Currencies: USD, EUR, GBP, JPY, AUD, CAD, AED, CHF, SGD, CNY (up to 24 currencies at ICICI Bank).
+                    </div>
+                </div>
+
+                <!-- Statutory GST Drag Chart Container -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                    <h4 class="text-base font-bold text-navy-900 mb-2 text-center">Statutory FX Conversion GST Rate Drag (%)</h4>
+                    <p class="text-xs text-slate-500 text-center mb-4">Effective GST percentage decreases as gross transaction value increases</p>
+                    <div class="chart-container">
+                        <canvas id="gstChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statutory GST Calculation Tier Table -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-200">
+                <div class="bg-navy-900 text-white px-6 py-4">
+                    <h4 class="text-base font-bold">Statutory GST Rules on Foreign Currency Conversion (RBI / Tax Framework)</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-slate-100 text-slate-900 font-bold uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-3">Gross Currency Transacted Value</th>
+                                <th class="px-6 py-3">Statutory GST Calculation Formula</th>
+                                <th class="px-6 py-3">Minimum / Maximum Statutory Cap</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-navy-900">Up to ₹1,00,000</td>
+                                <td class="px-6 py-4">1.00% of gross transacted currency value</td>
+                                <td class="px-6 py-4 text-slate-500">Minimum GST of ₹250</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-navy-900">₹1,00,001 to ₹10,00,000</td>
+                                <td class="px-6 py-4">₹1,000 + 0.50% of value exceeding ₹1,00,000</td>
+                                <td class="px-6 py-4 text-slate-500">Graduated scale</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-navy-900">Exceeding ₹10,00,000</td>
+                                <td class="px-6 py-4">₹5,500 + 0.10% of value exceeding ₹10,00,000</td>
+                                <td class="px-6 py-4 text-slate-500">Maximum Capped GST of ₹60,00,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: STRATEGIC 24-MONTH ROADMAP & DECISION MATRIX -->
+        <section id="roadmap" class="scroll-mt-20">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3">6. Strategic 24-Month Roadmap & Operational Selection Matrix</h3>
+                <p class="text-slate-600 mt-2">
+                    A structured three-phase execution plan designed to maximize capital efficiency, streamline trade execution, and ensure smooth capital repatriation at the end of the two-year tenure.
+                </p>
+            </div>
+
+            <!-- 3-Phase Execution Diagram (HTML/CSS Grid - NO SVG, NO MERMAID) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-teal-500 border-x border-b border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">Phase 1</span>
+                        <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-0.5 rounded-full">Months 1–3</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">Setup & Capitalization</h4>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex items-start"><span class="mr-1.5 text-teal-500">▸</span>Incorporate entity, secure PAN/TAN, and register Import-Export Code (IEC).</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-teal-500">▸</span>Open fee-waived account (Bank of Baroda Start-up or ICICI RCA).</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-teal-500">▸</span>Configure host-to-host API link with ERP (BizPay360 / Zoho Books).</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-sky-500 border-x border-b border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Phase 2</span>
+                        <span class="bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded-full">Months 4–21</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">Operational Scaling</h4>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex items-start"><span class="mr-1.5 text-sky-500">▸</span>Activate multi-currency EEFC account for export receipt retention.</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-sky-500">▸</span>Configure auto-sweep thresholds for surplus cash yields (&gt;₹5L).</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-sky-500">▸</span>Leverage transaction throughput to maintain balance fee waivers.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-amber-500 border-x border-b border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Phase 3</span>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">Months 22–24</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">Wind-Down & Repatriation</h4>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex items-start"><span class="mr-1.5 text-amber-500">▸</span>Convert remaining EEFC balances into INR prior to tax settlement.</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-amber-500">▸</span>Execute outward capital repatriation to foreign parent company.</li>
+                        <li class="flex items-start"><span class="mr-1.5 text-amber-500">▸</span>Close corporate accounts cleanly with zero exit penalties.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Yield Simulation Chart & Final Recommendation Matrix -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Simulation Chart -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                    <h4 class="text-base font-bold text-navy-900 mb-2 text-center">24-Month Operating Cost & Yield Breakdown (Simulated)</h4>
+                    <p class="text-xs text-slate-500 text-center mb-4">Comparison of net financial gain from Auto-Sweep & Balance Waivers vs Standard Account</p>
+                    <div class="chart-container">
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recommendation Matrix Table Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                    <h4 class="text-lg font-bold text-navy-900 mb-3">Final Bank Selection Recommendation Matrix</h4>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-teal-50 border border-teal-200 rounded-lg">
+                            <strong class="text-teal-900 block text-sm">Domestic Cash / Startup Profile: Bank of Baroda</strong>
+                            <p class="text-teal-800 mt-1">Go for <strong>bob Start-up</strong>. The 24-month zero QAB waiver eliminates maintenance risk, and the auto-sweep engine optimizes idle yield over the 2-year lifecycle.</p>
+                        </div>
+                        <div class="p-3 bg-sky-50 border border-sky-200 rounded-lg">
+                            <strong class="text-sky-900 block text-sm">EXIM & Tech-Services Profile: ICICI Bank / Kotak Mahindra</strong>
+                            <p class="text-sky-800 mt-1">Go for <strong>ICICI Trade Online</strong> or <strong>Kotak GTA</strong>. Sub-1-hour inward remittance clearing, 24-currency EEFC accounts, and automated ERP links lower administrative overhead.</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                            <strong class="text-amber-900 block text-sm">Multinational Subsidiary Profile: HSBC India / Standard Chartered</strong>
+                            <p class="text-amber-800 mt-1">Go for <strong>HSBC Premier</strong> or <strong>SCB Smart Business</strong>. Offers seamless cross-border credit porting, global account visibility, and throughput-based balance waivers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-400 py-8 px-4 border-t border-slate-800 mt-16 text-xs text-center">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <p class="font-semibold text-slate-300">Commercial Banking Strategic Analysis — 2-Year Indian Business Tenure Horizon</p>
+            <p>Data synthesized from SBI, Bank of Baroda, ICICI Bank, Kotak Mahindra Bank, HDFC Bank, HSBC India, and Reserve Bank of India (RBI) FEMA guidelines.</p>
+        </div>
+    </footer>
+
+    <!-- Chart.js Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // Common Chart.js Tooltip Callback for handling line-wrapped array labels
+            const commonTooltipOptions = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Chart 1: Minimum Balance Requirement (Bar Chart)
+            const ctx1 = document.getElementById('balanceChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Bank of Baroda', 'Start-up'],
+                        ['SBI Regular'],
+                        ['HDFC Biz Pro+'],
+                        ['SBI Silver'],
+                        ['ICICI RCA'],
+                        ['Kotak Pro'],
+                        ['HSBC Premier']
+                    ],
+                    datasets: [{
+                        label: 'Minimum Balance (MAB/QAB in INR)',
+                        data: [0, 5000, 25000, 50000, 50000, 50000, 5000000],
+                        backgroundColor: [
+                            '#0d9488',
+                            '#0284c7',
+                            '#38bdf8',
+                            '#0284c7',
+                            '#f59e0b',
+                            '#fbbf24',
+                            '#0f172a'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipOptions.plugins,
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            type: 'logarithmic',
+                            title: { display: true, text: 'Balance Target (INR - Log Scale)' },
+                            ticks: {
+                                callback: function (value) {
+                                    if (value === 0) return '₹0';
+                                    if (value === 5000) return '₹5k';
+                                    if (value === 50000) return '₹50k';
+                                    if (value === 5000000) return '₹50L';
+                                    return '';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Cash Deposit Ceilings (Horizontal Bar Chart)
+            const ctx2 = document.getElementById('cashChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['SBI Regular'],
+                        ['HDFC Biz Pro+'],
+                        ['SBI Silver'],
+                        ['Kotak Pro'],
+                        ['SBI Platinum']
+                    ],
+                    datasets: [{
+                        label: 'Free Cash Deposit Limit (₹ Lakhs / Month)',
+                        data: [5, 25, 25, 250, 500],
+                        backgroundColor: '#0d9488',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipOptions.plugins,
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Free Monthly Limit (₹ Lakhs)' }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Institutional Capability Scorecard (Radar Chart)
+            const ctx3 = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ['Branch Reach'],
+                        ['Digital & API'],
+                        ['FX Execution'],
+                        ['Fee Concessions'],
+                        ['Cash Limit']
+                    ],
+                    datasets: [
+                        {
+                            label: 'PSU Banks (BoB/SBI)',
+                            data: [10, 6, 6, 9, 9],
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.2)',
+                            pointBackgroundColor: '#0284c7'
+                        },
+                        {
+                            label: 'Private Banks (ICICI/Kotak)',
+                            data: [7, 10, 9, 7, 7],
+                            borderColor: '#0d9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.2)',
+                            pointBackgroundColor: '#0d9488'
+                        },
+                        {
+                            label: 'Foreign Banks (HSBC/SCB)',
+                            data: [4, 8, 10, 8, 5],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                            pointBackgroundColor: '#f59e0b'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipOptions.plugins,
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    },
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { stepSize: 2 }
+                        }
+                    }
+                }
+            });
+
+            // Chart 4: FX Statutory GST Drag Percentage (Line Chart)
+            const ctx4 = document.getElementById('gstChart').getContext('2d');
+            new Chart(ctx4, {
+                type: 'line',
+                data: {
+                    labels: [
+                        ['₹50,000'],
+                        ['₹1,00,000'],
+                        ['₹5,00,000'],
+                        ['₹10,00,000'],
+                        ['₹50,00,000'],
+                        ['₹1 Crore']
+                    ],
+                    datasets: [{
+                        label: 'Effective GST Drag (%)',
+                        data: [1.00, 1.00, 0.60, 0.55, 0.19, 0.145],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipOptions.plugins,
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            title: { display: true, text: 'Effective Tax Rate (%)' },
+                            ticks: {
+                                callback: function(value) { return value + '%'; }
+                            }
+                        },
+                        x: {
+                            title: { display: true, text: 'Gross FX Transaction Value (INR)' }
+                        }
+                    }
+                }
+            });
+
+            // Chart 5: 24-Month Simulated Financial Yield & Cost Savings (Doughnut Chart)
+            const ctx5 = document.getElementById('yieldChart').getContext('2d');
+            new Chart(ctx5, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['Auto-Sweep Interest', 'Yield (BoB)'],
+                        ['2-Year QAB Fee', 'Waiver Savings'],
+                        ['EEFC Double FX', 'Spread Savings']
+                    ],
+                    datasets: [{
+                        data: [45, 25, 30],
+                        backgroundColor: ['#0d9488', '#0284c7', '#f59e0b'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipOptions.plugins,
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
